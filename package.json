@@ -1,0 +1,21 @@
+{
+  "name": "x100-acp-resource-api-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seller": "tsx seller.ts",
+    "evaluator": "tsx evaluator.ts",
+    "buyer": "tsx buyer.ts",
+    "test:local": "tsx test-local.ts"
+  },
+  "dependencies": {
+    "@virtuals-protocol/acp-node": "*",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
