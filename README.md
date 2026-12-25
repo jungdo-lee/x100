@@ -1,5 +1,18 @@
 # ACP Resource API Agent Template
 
+## English Summary
+
+x100 is a template for agent-to-agent commerce on the Virtuals Agent Commerce Protocol (ACP). It models a paid API that returns an agent's reputation, grade, certification, and audit log.
+
+- **Seller:** validates each request and delivers the requested resource as JSON
+- **Buyer:** starts a job, pays, and receives the result
+- **Evaluator:** approves or rejects a delivery with explicit rules (minimum grade and score, certification status, required fields)
+- **Stack:** TypeScript, `@virtuals-protocol/acp-node`. 48 local checks run without a network connection.
+
+**Known limitations:** agent data is in-memory sample data, and the evaluator checks the content of the delivery but does not verify it against an independent source. This is a template, not a production service.
+
+---
+
 `ACP_AGENT_TEMPLATE_GUIDE.md` 기준으로 만든 Resource API형 Seller/Buyer 템플릿입니다.
 
 ## Files
