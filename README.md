@@ -1,15 +1,16 @@
-# ACP Resource API Agent Template
+# x100: a rule-based evaluator for agent-to-agent commerce
 
-## English Summary
+When one AI agent pays another for a result, something has to decide whether the delivery is acceptable. x100 is a small reference implementation of that decision on the Virtuals Agent Commerce Protocol (ACP): a seller, a buyer, and an evaluator that approves or rejects each delivery by explicit rules and states its reason.
 
-x100 is a template for agent-to-agent commerce on the Virtuals Agent Commerce Protocol (ACP). It models a paid API that returns an agent's reputation, grade, certification, and audit log.
+The example service is a paid API that returns an agent's reputation, grade, certification, and audit log.
 
 - **Seller:** validates each request and delivers the requested resource as JSON
 - **Buyer:** starts a job, pays, and receives the result
-- **Evaluator:** approves or rejects a delivery with explicit rules (minimum grade and score, certification status, required fields)
-- **Stack:** TypeScript, `@virtuals-protocol/acp-node`. 48 local checks run without a network connection.
+- **Evaluator:** approves or rejects a delivery by rule: minimum grade and score (`MIN_TRUST_GRADE`, `MIN_TRUST_SCORE`), certification status `verified`, and required fields. The decision logic is one pure function in `evaluator-policy.ts`.
+- **Checks:** `npm run test:local` runs 48 checks without a network connection.
+- **Stack:** TypeScript, `@virtuals-protocol/acp-node`
 
-**Known limitations:** agent data is in-memory sample data, and the evaluator checks the content of the delivery but does not verify it against an independent source. This is a template, not a production service.
+**Known limitations:** agent data is in-memory sample data. The evaluator checks the content of the delivery but does not verify it against an independent source. A service that the policy has no rule for is approved when its status is `OK`. This is a template, not a production service.
 
 ---
 
