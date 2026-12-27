@@ -82,5 +82,5 @@ export function evaluateDeliverablePolicy(
     return { approved: true, reason: `Approved: agent profile for ${data.agentId}` };
   }
 
-  return { approved: true, reason: "Approved: service returned status OK" };
+  return { approved: false, reason: `No evaluator rule for service "${service}"` };
 }

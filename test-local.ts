@@ -197,6 +197,11 @@ async function run() {
     return evaluateDeliverablePolicy(d).approved === false;
   });
 
+  test("Evaluator rejects a service with no rule", () => {
+    const d = JSON.stringify({ service: "get_unknown", status: "OK", data: {} });
+    return evaluateDeliverablePolicy(d).approved === false;
+  });
+
   // ===== Summary =====
   console.log(`\nResults: ${passed} passed, ${failed} failed`);
   process.exit(failed > 0 ? 1 : 0);

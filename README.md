@@ -6,11 +6,11 @@ The example service is a paid API that returns an agent's reputation, grade, cer
 
 - **Seller:** validates each request and delivers the requested resource as JSON
 - **Buyer:** starts a job, pays, and receives the result
-- **Evaluator:** approves or rejects a delivery by rule: minimum grade and score (`MIN_TRUST_GRADE`, `MIN_TRUST_SCORE`), certification status `verified`, and required fields. The decision logic is one pure function in `evaluator-policy.ts`.
-- **Checks:** `npm run test:local` runs 48 checks without a network connection.
+- **Evaluator:** approves or rejects a delivery by rule: minimum grade and score (`MIN_TRUST_GRADE`, `MIN_TRUST_SCORE`), certification status `verified`, and required fields. A service with no rule is rejected. The decision logic is one pure function in `evaluator-policy.ts`.
+- **Checks:** `npm run test:local` runs 49 checks without a network connection.
 - **Stack:** TypeScript, `@virtuals-protocol/acp-node`
 
-**Known limitations:** agent data is in-memory sample data. The evaluator checks the content of the delivery but does not verify it against an independent source. A service that the policy has no rule for is approved when its status is `OK`. This is a template, not a production service.
+**Known limitations:** agent data is in-memory sample data. The evaluator checks the content of the delivery but does not verify it against an independent source. This is a template, not a production service.
 
 ---
 
