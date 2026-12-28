@@ -1,5 +1,7 @@
 # x100: a rule-based evaluator for agent-to-agent commerce
 
+[![CI](https://github.com/jungdo-lee/x100/actions/workflows/ci.yml/badge.svg)](https://github.com/jungdo-lee/x100/actions/workflows/ci.yml)
+
 When one AI agent pays another for a result, something has to decide whether the delivery is acceptable. x100 is a small reference implementation of that decision on the Virtuals Agent Commerce Protocol (ACP): a seller, a buyer, and an evaluator that approves or rejects each delivery by explicit rules and states its reason.
 
 The example service is a paid API that returns an agent's reputation, grade, certification, and audit log.
